@@ -104,6 +104,8 @@ def analyze_reviews():
 
 # ─── Run ──────────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
-    print(" Model and vectorizer loaded successfully.")
-    print(" Starting Flask server at http://127.0.0.1:5000")
-    app.run(debug=True, host='127.0.0.1', port=5000)
+    print("Model loaded ✅")
+    
+    port = int(os.environ.get("PORT", 5000))  #  important
+    
+    app.run(debug=False, host='0.0.0.0', port=port)
